@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}MiniShop{% endblock %}</title>
+
+  <style>
+    /* 🌈 Global Styles */
+    body {
+      margin: 0;
+      font-family: "Poppins", sans-serif;
+      background: linear-gradient(120deg, #f8f9fa, #e3f2fd);
+      color: #333;
+    }
+
+    /* 🛍️ Header (Shop Name Bar) */
+    header {
+      background: linear-gradient(90deg, #007bff, #00bcd4);
+      color: white;
+      text-align: center;
+      padding: 20px 0;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 36px;
+      letter-spacing: 1px;
+      font-weight: 700;
+      text-transform: uppercase;
+      animation: fadeIn 1.5s ease-in-out;
+    }
+
+    header span {
+      color: #ffeb3b;
+      font-weight: 800;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(-10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* 🔗 Navbar Links (Optional Future Use) */
+    nav {
+      margin-top: 8px;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: white;
+      margin: 0 12px;
+      font-weight: 500;
+      transition: color 0.3s ease;
+    }
+
+    nav a:hover {
+      color: #ffeb3b;
+    }
+
+    /* 📦 Main Page Area */
+    main {
+      padding: 40px;
+    }
+
+    /* 📄 Footer */
+    footer {
+      text-align: center;
+      background: #007bff;
+      color: white;
+      padding: 15px 0;
+      font-size: 14px;
+      margin-top: 60px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 🛍️ Header Section -->
+  <header>
+    <h1><span>Buy</span> Bliss</h1>
+    <nav>
+      <a href="/">Home</a>
+      <a href="/admin">Admin</a>
+      <a href="#">Cart</a>
+      <a href="#">Contact</a>
+    </nav>
+  </header>
+
+  <!-- 📦 Main Page Content -->
+  <main>
+    {% block content %}{% endblock %}
+  </main>
+
+  <!-- 📄 Footer -->
+  <footer>
+    © 2025 Venusri MiniShop | Crafted with 💙 using Django
+  </footer>
+
+</body>
+</html>

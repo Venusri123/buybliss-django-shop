@@ -1,0 +1,93 @@
+{% extends 'base.html' %}
+
+{% block title %}Products{% endblock %}
+
+{% block content %}
+<style>
+  body {
+    background: linear-gradient(135deg, #e3f2fd, #fff);
+    font-family: "Poppins", sans-serif;
+  }
+
+  h2 {
+    color: #222;
+    margin-bottom: 30px;
+    font-weight: 600;
+  }
+
+  .product-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 24px;
+  }
+
+  .product-card {
+    background-color: #fff;
+    border-radius: 12px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    width: 260px;
+    padding: 20px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+
+  .product-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+  }
+
+  .product-card h3 {
+    color: #007bff;
+    font-size: 20px;
+    margin-bottom: 10px;
+  }
+
+  .product-card p {
+    color: #444;
+    font-size: 14px;
+  }
+
+  .price {
+    color: #2e7d32;
+    font-size: 18px;
+    font-weight: bold;
+    margin: 10px 0;
+  }
+
+  .actions a {
+    text-decoration: none;
+    color: #fff;
+    background: #007bff;
+    padding: 8px 14px;
+    border-radius: 6px;
+    margin-right: 10px;
+    font-size: 14px;
+    transition: background 0.3s ease;
+  }
+
+  .actions a:hover {
+    background: #0056b3;
+  }
+
+  .container {
+    margin: 40px;
+  }
+</style>
+
+<div class="container">
+  <h2>🛍️ Available Products</h2>
+
+  <div class="product-grid">
+    {% for product in products %}
+      <div class="product-card">
+        <h3>{{ product.name }}</h3>
+        <p>{{ product.description }}</p>
+        <div class="price">₹{{ product.price }}</div>
+        <div class="actions">
+          <a href="#">View</a>
+          <a href="#">Add to Cart</a>
+        </div>
+      </div>
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}

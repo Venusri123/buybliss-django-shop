@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Your Cart</h2>
+{% if cart_items %}
+  <table style="width:100%;border-collapse:collapse;">
+    <tr><th align="left">Product</th><th>Qty</th><th>Price</th><th>Item Total</th><th></th></tr>
+    {% for it in cart_items %}
+      <tr style="border-top:1px solid #eee;">
+        <td>{{ it.product.name }}</td><td align="center">{{ it.quantity }}</td><td>₹{{ it.product.price }}</td><td>₹{{ it.item_total }}</td>
+        <td><a href="{% url 'remove_from_cart' it.product.id %}">Remove</a></td>
+      </tr>
+    {% endfor %}
+    <tr><td colspan="3" align="right"><strong>Total:</strong></td><td>₹{{ total }}</td><td></td></tr>
+  </table>
+  <p><a href="{% url 'checkout' %}">Proceed to Checkout (simulate)</a></p>
+{% else %}
+  <p>Your cart is empty. <a href="{% url 'product_list' %}">Shop now</a></p>
+{% endif %}
+{% endblock %}
